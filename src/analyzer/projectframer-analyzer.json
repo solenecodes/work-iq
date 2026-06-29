@@ -1,0 +1,101 @@
+{
+  "description": "Extraction des champs de clarification de besoin projet (formulaire need_clarification).",
+  "baseAnalyzerId": "prebuilt-document",
+  "models": {
+    "completion": "gpt-4.1"
+  },
+  "config": {
+    "returnDetails": false
+  },
+  "fieldSchema": {
+    "name": "need_clarification",
+    "description": "Champs metier extraits des documents de contexte pour cadrer un besoin projet.",
+    "fields": {
+      "business_need_short_description": {
+        "type": "string",
+        "method": "generate",
+        "description": "Formulation synthetique du besoin metier exprime."
+      },
+      "temporary_project_name": {
+        "type": "string",
+        "method": "generate",
+        "description": "Nom provisoire du projet."
+      },
+      "requesting_business_unit": {
+        "type": "string",
+        "method": "generate",
+        "description": "Metier ou direction demandeuse."
+      },
+      "sponsor": {
+        "type": "string",
+        "method": "generate",
+        "description": "Sponsor eventuel du projet."
+      },
+      "need_or_problem": {
+        "type": "string",
+        "method": "generate",
+        "description": "Besoin ou probleme a adresser : ce qu'on cherche a ameliorer, corriger, creer ou faciliter."
+      },
+      "why_need_exists": {
+        "type": "string",
+        "method": "generate",
+        "description": "Raisons pour lesquelles ce besoin existe aujourd'hui : ce qui rend la situation actuelle difficile, insuffisante ou risquee."
+      },
+      "concerned_users": {
+        "type": "string",
+        "method": "generate",
+        "description": "Utilisateurs, equipes, clients, partenaires ou systemes concernes par le besoin."
+      },
+      "current_process": {
+        "type": "string",
+        "method": "generate",
+        "description": "Fonctionnement actuel, meme manuel, incomplet ou informel."
+      },
+      "pain_points": {
+        "type": "string",
+        "method": "generate",
+        "description": "Irritants ou limites principales rencontres aujourd'hui."
+      },
+      "journey_step": {
+        "type": "string",
+        "method": "generate",
+        "description": "Etape du parcours ou du processus ou apparait le besoin."
+      },
+      "expected_outcomes": {
+        "type": "string",
+        "method": "generate",
+        "description": "Resultat concret attendu une fois le besoin traite."
+      },
+      "success_metrics": {
+        "type": "string",
+        "method": "generate",
+        "description": "Criteres ou indicateurs permettant de mesurer le succes."
+      },
+      "business_importance": {
+        "type": "string",
+        "method": "generate",
+        "description": "Importance du besoin pour le metier : impact attendu pour l'activite, les clients, les equipes ou l'organisation."
+      },
+      "risk_if_not_addressed": {
+        "type": "string",
+        "method": "generate",
+        "description": "Consequences possibles si le besoin n'est pas traite."
+      },
+      "deadline_constraints": {
+        "type": "string",
+        "method": "generate",
+        "description": "Echeance ou contrainte de calendrier (date cible, contrainte reglementaire, lancement, dependance)."
+      },
+      "known_constraints": {
+        "type": "string",
+        "method": "generate",
+        "description": "Contraintes ou points d'attention connus (donnees personnelles, securite, conformite, budget, volumetrie, pays...)."
+      },
+      "existing_tools_processes_apps": {
+        "type": "string",
+        "method": "generate",
+        "description": "Outils, processus ou applications deja utilises sur ce sujet."
+      }
+    }
+  }
+}

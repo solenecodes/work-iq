@@ -1,0 +1,22 @@
+{
+  "name": "AXA Project Framer",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "features": {
+    "ghcr.io/devcontainers/features/azure-cli:1": {}
+  },
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": {
+      "label": "AXA Project Framer",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "postCreateCommand": "chmod +x src/get-keys.sh src/setup-content-understanding.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.azurecli"
+      ]
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "template_id": "need_clarification",
+  "source_url": "https://frame-craft-ai-14.vercel.app/projets/nouveau",
+  "steps": [
+    {
+      "step": 1,
+      "name": "Déposer un besoin",
+      "fields": [
+        {
+          "id": "business_need_short_description",
+          "label": "Formulez votre besoin métier",
+          "type": "textarea",
+          "required_for_next_step": true,
+          "placeholder": "Je souhaite que nous développions une application pour les assurés santé afin de les aider à mieux estimer le remboursement de leur complémentaire santé sur leurs actes médicaux."
+        },
+        {
+          "id": "temporary_project_name",
+          "label": "Nom provisoire du projet",
+          "type": "text",
+          "required_for_next_step": true,
+          "placeholder": "Ex. Santé Remboursement+"
+        },
+        {
+          "id": "requesting_business_unit",
+          "label": "Métier demandeur",
+          "type": "text",
+          "required_for_next_step": false,
+          "placeholder": "Ex. Direction Santé"
+        },
+        {
+          "id": "sponsor",
+          "label": "Sponsor éventuel",
+          "type": "text",
+          "required_for_next_step": false,
+          "placeholder": "Ex. Responsable Expérience Client"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "name": "Clarifions votre besoin",
+      "global_fields": [
+        {
+          "id": "context_documents",
+          "label": "Documents de contexte",
+          "type": "file[]",
+          "accept": [
+            ".pdf",
+            ".doc",
+            ".docx",
+            ".ppt",
+            ".pptx",
+            ".xls",
+            ".xlsx",
+            ".md",
+            ".txt",
+            "image/*"
+          ],
+          "help": "Ajoutez CR d'ateliers, benchmarks, notes, schémas… pour enrichir la connaissance projet. Le contenu sera utilisé par le coaching IA et référencé dans le projet."
+        }
+      ],
+      "categories": [
+        {
+          "name": "Besoin métier",
+          "questions": [
+            {
+              "id": "need_or_problem",
+              "label": "Quel besoin ou problème souhaitez-vous adresser ?",
+              "description": "Décrivez ce que vous cherchez à améliorer, corriger, créer ou faciliter.",
+              "placeholder": "Exemple : réduire le temps de traitement des demandes, éviter les ressaisies, améliorer le suivi, fiabiliser un échange de données…",
+              "optional": true
+            },
+            {
+              "id": "why_need_exists",
+              "label": "Pourquoi ce besoin existe-t-il aujourd'hui ?",
+              "description": "Expliquez ce qui rend la situation actuelle difficile, insuffisante ou risquée.",
+              "placeholder": "Exemple : processus manuel, manque de visibilité, erreurs fréquentes, dépendance à un outil non adapté, risque réglementaire…",
+              "optional": true
+            },
+            {
+              "id": "concerned_users",
+              "label": "Qui est concerné par ce besoin ?",
+              "description": "Précisez les utilisateurs, équipes, clients, partenaires ou systèmes concernés.",
+              "placeholder": "Exemple : conseillers, gestionnaires, clients, équipe conformité, partenaire externe, application métier, SI fournisseur…",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Situation actuelle",
+          "questions": [
+            {
+              "id": "current_process",
+              "label": "Comment cela fonctionne-t-il aujourd'hui ?",
+              "description": "Décrivez le fonctionnement actuel, même s'il est manuel, incomplet ou informel.",
+              "placeholder": "Exemple : les équipes utilisent un fichier Excel, les demandes arrivent par email, un contrôle est fait manuellement, les données sont ressaisies…",
+              "optional": true
+            },
+            {
+              "id": "pain_points",
+              "label": "Quels sont les irritants ou limites principales ?",
+              "description": "Listez les problèmes rencontrés aujourd'hui.",
+              "placeholder": "Exemple : perte de temps, erreurs, double saisie, relances, manque de traçabilité, absence de suivi, dépendance à une personne, insatisfaction utilisateur…",
+              "optional": true
+            },
+            {
+              "id": "journey_step",
+              "label": "À quel moment du parcours ou du processus le besoin apparaît-il ?",
+              "description": "Indiquez l'étape concernée dans le parcours, le processus ou l'échange de données.",
+              "placeholder": "Exemple : saisie d'une demande, validation, traitement, contrôle, échange de données, suivi, reporting, clôture…",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Résultat attendu",
+          "questions": [
+            {
+              "id": "expected_outcomes",
+              "label": "Quel résultat concret attendez-vous ?",
+              "description": "Décrivez ce qui devra être différent une fois le besoin traité.",
+              "placeholder": "Exemple : réduire les délais, automatiser une étape, fiabiliser les données, donner plus d'autonomie aux utilisateurs, améliorer le suivi…",
+              "optional": true
+            },
+            {
+              "id": "success_metrics",
+              "label": "Comment mesurera-t-on le succès ?",
+              "description": "Indiquez les critères ou indicateurs permettant de vérifier que le besoin est bien traité.",
+              "placeholder": "Exemple : gain de temps, baisse du nombre d'erreurs, réduction des relances, satisfaction utilisateur, taux d'adoption, volume traité, délai moyen…",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Valeur et priorité",
+          "questions": [
+            {
+              "id": "business_importance",
+              "label": "Pourquoi ce besoin est-il important pour le métier ?",
+              "description": "Expliquez l'impact attendu pour l'activité, les clients, les équipes ou l'organisation.",
+              "placeholder": "Exemple : amélioration de l'expérience client, gain de productivité, réduction du risque, conformité, baisse des coûts, meilleure qualité de service…",
+              "optional": true
+            },
+            {
+              "id": "risk_if_not_addressed",
+              "label": "Que se passe-t-il si ce besoin n'est pas traité ?",
+              "description": "Décrivez les conséquences possibles si la situation reste inchangée.",
+              "placeholder": "Exemple : maintien d'un irritant, risque opérationnel, retard, non-conformité, perte d'opportunité, insatisfaction, coût supplémentaire…",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Contraintes et contexte complémentaire",
+          "questions": [
+            {
+              "id": "deadline_constraints",
+              "label": "Y a-t-il une échéance ou une contrainte de calendrier ?",
+              "description": "Précisez s'il existe une date cible, une contrainte réglementaire, un lancement prévu ou une dépendance avec un autre projet.",
+              "placeholder": "Exemple : lancement commercial, échéance réglementaire, campagne, engagement client, fin de contrat, dépendance avec un autre projet…",
+              "optional": true
+            },
+            {
+              "id": "known_constraints",
+              "label": "Y a-t-il des contraintes ou points d'attention connus ?",
+              "description": "Mentionnez les contraintes déjà identifiées, même approximatives.",
+              "placeholder": "Exemple : données personnelles, sécurité, conformité, budget, disponibilité des équipes, dépendance SI, volumétrie, pays concernés…",
+              "optional": true
+            },
+            {
+              "id": "existing_tools_processes_apps",
+              "label": "Des outils, processus ou applications existent-ils déjà sur ce sujet ?",
+              "description": "Indiquez les solutions, fichiers, applications, équipes ou processus déjà utilisés.",
+              "placeholder": "Exemple : outil interne, fichier Excel, application métier, API existante, processus manuel, équipe support, documentation…",
+              "optional": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

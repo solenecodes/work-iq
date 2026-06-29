@@ -1,0 +1,7 @@
+# Secrets — ne jamais committer
+.env.foundry
+.env.project
+.env
+
+# Node
+node_modules/

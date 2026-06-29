@@ -1,0 +1,1367 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AXA ProjectFramer</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='32' y='48' font-size='52' text-anchor='middle' fill='white'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+    <script>
+      (() => {
+        const param = new URLSearchParams(window.location.search).get("scoutTheme");
+        document.documentElement.setAttribute("data-theme", param || "light");
+      })();
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --cp-bg: #f7f4ef;
+        --cp-bg-elevated: #fcfbf8;
+        --cp-surface: #ffffff;
+        --cp-surface-soft: #f5f5f5;
+        --cp-border: #dedede;
+        --cp-border-strong: #919191;
+        --cp-text: #242424;
+        --cp-text-muted: #5c5c5c;
+        --cp-text-soft: #6f6f6f;
+        --cp-accent: #b11f4b;
+        --cp-accent-hover: #9a1a41;
+        --cp-accent-soft: rgba(177, 31, 75, 0.08);
+        --cp-accent-fg: #ffffff;
+        --cp-success: #16a34a;
+        --cp-danger: #dc2626;
+        --cp-warning: #f59e0b;
+        --cp-link: #0078d4;
+        --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+        --cp-overlay: rgba(255, 255, 255, 0.8);
+        --cp-panel: rgba(255, 255, 255, 0.86);
+        --cp-panel-strong: rgba(255, 255, 255, 0.96);
+        --cp-sheen: rgba(255, 255, 255, 0.55);
+        --cp-highlight: rgba(177, 31, 75, 0.12);
+      }
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --cp-bg: #3d3b3a;
+        --cp-bg-elevated: #343231;
+        --cp-surface: #292929;
+        --cp-surface-soft: #2e2e2e;
+        --cp-border: #474747;
+        --cp-border-strong: #5f5f5f;
+        --cp-text: #dedede;
+        --cp-text-muted: #919191;
+        --cp-text-soft: #b0b0b0;
+        --cp-accent: #fd8ea1;
+        --cp-accent-hover: #fb7b91;
+        --cp-accent-soft: rgba(253, 142, 161, 0.14);
+        --cp-accent-fg: #1a1a1a;
+        --cp-success: #4ade80;
+        --cp-danger: #f87171;
+        --cp-warning: #fbbf24;
+        --cp-link: #4da6ff;
+        --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+        --cp-overlay: rgba(41, 41, 41, 0.88);
+        --cp-panel: rgba(41, 41, 41, 0.72);
+        --cp-panel-strong: rgba(41, 41, 41, 0.96);
+        --cp-sheen: rgba(255, 255, 255, 0.04);
+        --cp-highlight: rgba(253, 142, 161, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--cp-bg);
+        color: var(--cp-text);
+        font-family: Aptos, "Segoe UI", Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .app-shell {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 48px 32px;
+        background: var(--cp-bg);
+      }
+      .hero {
+        width: min(1240px, 100%);
+        display: grid;
+        gap: 28px;
+      }
+      .center-box {
+        border: 0;
+        border-radius: 20px;
+        background: transparent;
+        box-shadow: none;
+        padding: 8px 0;
+        display: grid;
+        gap: 18px;
+        transition: opacity 480ms cubic-bezier(0.22, 0.61, 0.36, 1),
+          transform 480ms cubic-bezier(0.22, 0.61, 0.36, 1), filter 480ms ease;
+      }
+      .stage {
+        display: grid;
+        align-items: start;
+      }
+      .stage > .center-box {
+        grid-area: 1 / 1;
+      }
+      .center-box.hidden {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+        filter: blur(3px);
+        pointer-events: none;
+      }
+      .brand {
+        text-align: center;
+        display: grid;
+        gap: 0;
+        margin-bottom: 4px;
+      }
+      .title {
+        text-align: center;
+        font-size: clamp(30px, 5vw, 54px);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+      .star {
+        display: inline-block;
+        margin-left: 6px;
+        font-size: 0.5em;
+        vertical-align: 0.35em;
+        color: var(--cp-accent);
+        animation: twinkle 2.6s ease-in-out infinite;
+      }
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.35; transform: scale(0.8) rotate(0deg); }
+        50% { opacity: 1; transform: scale(1.2) rotate(18deg); }
+      }
+      .powered {
+        margin: 2px 0 0;
+        font-size: 14px;
+        color: var(--cp-text-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+      }
+      .powered .pb {
+        font-style: italic;
+      }
+      .cloud-icon {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        position: relative;
+        top: 1px;
+        fill: var(--cp-text-soft);
+        animation: cloudShine 3.4s linear infinite;
+      }
+      @keyframes cloudShine {
+        0%, 100% { fill: var(--cp-text-soft); }
+        50% { fill: var(--cp-link); }
+      }
+      .shine {
+        font-style: normal;
+        font-size: 18px;
+        background: linear-gradient(
+          100deg,
+          var(--cp-text-soft) 0%,
+          var(--cp-text-soft) 35%,
+          var(--cp-link) 50%,
+          var(--cp-text-soft) 65%,
+          var(--cp-text-soft) 100%
+        );
+        background-size: 220% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        animation: shine 3.4s linear infinite;
+      }
+      @keyframes shine {
+        to { background-position: -220% center; }
+      }
+      .subtitle {
+        margin: 0;
+        text-align: center;
+        color: var(--cp-text-muted);
+      }
+      .cta {
+        border: 0;
+        border-radius: 999px;
+        padding: 14px 24px;
+        font-size: 17px;
+        font-weight: 600;
+        background: var(--cp-link);
+        color: var(--cp-accent-fg);
+        cursor: pointer;
+        margin: 6px auto 0;
+        transition: transform 180ms ease, filter 180ms ease;
+      }
+      .cta:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.05);
+      }
+      .choice-grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: 1fr 1fr;
+        max-width: 460px;
+        margin: 0 auto;
+      }
+      .choice {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        border: 0;
+        border-radius: 14px;
+        background: transparent;
+        color: var(--cp-text);
+        padding: 14px 16px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: color 160ms ease, transform 160ms ease;
+      }
+      .choice svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+      }
+      .choice:hover {
+        color: var(--cp-accent);
+        transform: translateY(-1px);
+      }
+      .choice:hover svg {
+        stroke: var(--cp-accent);
+      }
+      .dropzone {
+        border: 1.5px dashed var(--cp-border);
+        border-radius: 16px;
+        background: transparent;
+        padding: 28px 24px;
+        max-width: 460px;
+        margin: 0 auto;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color 180ms ease, background 180ms ease;
+      }
+      .dropzone.drag {
+        border-color: var(--cp-accent);
+        background: var(--cp-accent-soft);
+      }
+      .dropzone input {
+        display: none;
+      }
+      .chip-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+      .chip {
+        border: 1px solid var(--cp-border);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 12px;
+        background: transparent;
+      }
+      .widgets {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+      .status-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 4px;
+      }
+      .status-title {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 19px;
+      }
+      .status-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        opacity: 0;
+        transform: scale(0.4);
+        transition: opacity 320ms ease, transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .status-icon.done {
+        background: var(--cp-success);
+        color: #fff;
+        opacity: 1;
+        transform: scale(1);
+      }
+      .status-icon.done::after {
+        content: "✓";
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      #status-text.stage-loading {
+        display: inline-flex;
+        overflow: hidden;
+      }
+      #status-text .ltr {
+        display: inline-block;
+        white-space: pre;
+        animation: letterRise 460ms cubic-bezier(0.22, 1, 0.36, 1) both,
+          letterGlow 1.8s ease-in-out infinite;
+      }
+      #status-cloud {
+        fill: var(--cp-link);
+        animation: cloudPulse 1.8s ease-in-out infinite;
+      }
+      @keyframes cloudPulse {
+        0%,
+        100% {
+          opacity: 0.5;
+        }
+        45% {
+          opacity: 1;
+        }
+      }
+      @keyframes letterRise {
+        from {
+          transform: translateY(0.85em);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      @keyframes letterGlow {
+        0%,
+        100% {
+          color: var(--cp-text-soft);
+        }
+        45% {
+          color: var(--cp-link);
+        }
+      }
+      .files-count {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--cp-text-soft);
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .file-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11px;
+        font-weight: 600;
+        max-width: 220px;
+        color: var(--cp-accent);
+        background: var(--cp-accent-soft);
+        border-radius: 6px;
+        padding: 3px 8px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 160ms ease, color 160ms ease;
+      }
+      .file-badge span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .file-badge:hover {
+        background: var(--cp-accent);
+        color: #fff;
+      }
+      .file-badge svg {
+        width: 11px;
+        height: 11px;
+      }
+      .file-badge.doc {
+        font-size: 13px;
+        max-width: 320px;
+        padding: 7px 13px;
+        color: var(--cp-link);
+        background: rgba(0, 120, 212, 0.1);
+      }
+      .file-badge.doc svg {
+        width: 15px;
+        height: 15px;
+      }
+      .file-badge.doc:hover {
+        background: var(--cp-link);
+        color: #fff;
+      }
+      .gallery {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        margin-top: 4px;
+      }
+      .field-card {
+        background: var(--cp-surface);
+        border-radius: 14px;
+        padding: 14px 16px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        opacity: 0;
+        transform: translateY(10px);
+        animation: rise 700ms ease forwards;
+      }
+      .field-card .pill {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: var(--cp-accent-soft);
+        color: var(--cp-accent);
+      }
+      .field-card .label {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--cp-text);
+      }
+      .field-card .value {
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--cp-text-muted);
+      }
+      .field-card.empty .value {
+        color: var(--cp-text-soft);
+        font-style: italic;
+      }
+      .field-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .field-bar .track {
+        flex: 1;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--cp-surface-soft);
+        overflow: hidden;
+      }
+      .field-card .track > span {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+        transition: width 600ms ease, background 600ms ease;
+      }
+      .field-bar .pct {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--cp-text-soft);
+        min-width: 32px;
+        text-align: right;
+      }
+      .field-reco {
+        font-size: 11px;
+        line-height: 1.45;
+        color: var(--cp-text-muted);
+        background: var(--cp-accent-soft);
+        border-radius: 10px;
+        padding: 8px 10px;
+      }
+      .field-reco strong {
+        color: var(--cp-accent);
+        display: block;
+        margin-bottom: 3px;
+      }
+      .field-actions {
+        display: flex;
+        gap: 6px;
+        margin-top: 2px;
+      }
+      .mini-btn {
+        border: 0;
+        border-radius: 8px;
+        padding: 5px 12px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .mini-btn.valid {
+        background: var(--cp-success);
+        color: #fff;
+      }
+      .mini-btn.edit {
+        background: var(--cp-surface-soft);
+        color: var(--cp-text);
+      }
+      .field-card.validated {
+        box-shadow: 0 0 0 2px var(--cp-success), 0 6px 20px rgba(0, 0, 0, 0.06);
+      }
+      .value-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .value-row .value {
+        flex: 1;
+      }
+      .reform-star {
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        font-size: 14px;
+        line-height: 1;
+        padding: 2px;
+        color: var(--cp-accent);
+        transition: transform 200ms ease;
+      }
+      .reform-star:hover {
+        transform: scale(1.25) rotate(15deg);
+      }
+      .reform-box {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        background: var(--cp-accent-soft);
+        border-radius: 10px;
+        padding: 8px;
+      }
+      .reform-box.open {
+        display: flex;
+      }
+      .reform-box input {
+        border: 1px solid var(--cp-border);
+        border-radius: 8px;
+        padding: 6px 8px;
+        font-size: 12px;
+        font-family: inherit;
+      }
+      .reform-box .reform-go {
+        align-self: flex-end;
+        border: 0;
+        border-radius: 8px;
+        padding: 5px 12px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        background: var(--cp-accent);
+        color: #fff;
+        font-family: inherit;
+      }
+      .spinner {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 2px solid var(--cp-border);
+        border-top-color: var(--cp-accent);
+        border-radius: 50%;
+        margin-left: 8px;
+        vertical-align: middle;
+        animation: spin 700ms linear infinite;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      .dots {
+        display: inline-flex;
+        gap: 4px;
+        margin-left: 8px;
+        vertical-align: middle;
+      }
+      .dots span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--cp-accent);
+        animation: think 1.2s ease-in-out infinite;
+      }
+      .dots span:nth-child(2) { animation-delay: 0.2s; }
+      .dots span:nth-child(3) { animation-delay: 0.4s; }
+      @keyframes think {
+        0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+        40% { opacity: 1; transform: translateY(-4px); }
+      }
+      .track.loading > span {
+        width: 100% !important;
+        background: linear-gradient(90deg, var(--cp-surface-soft), #cfe3ff, var(--cp-surface-soft)) !important;
+        background-size: 200% 100%;
+        animation: shimmer 1.3s linear infinite;
+      }
+      .pct.loading {
+        animation: pulse 1.2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 1; }
+      }
+      .add-doc-icon {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 30px;
+        height: 30px;
+        border: 1px dashed var(--cp-border-strong);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--cp-text-muted);
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 160ms ease;
+      }
+      .add-doc-icon:hover {
+        border-color: var(--cp-accent);
+        color: var(--cp-accent);
+        transform: rotate(90deg);
+      }
+      .doc-btn {
+        margin-top: 12px;
+        border: 0;
+        border-radius: 10px;
+        padding: 8px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+        background: var(--cp-accent);
+        color: #fff;
+      }
+      .doc-btn:hover {
+        background: var(--cp-accent-hover);
+      }
+      .widget {
+        border: 0;
+        border-radius: 16px;
+        background: transparent;
+        padding: 0;
+        box-shadow: none;
+        opacity: 0;
+        transform: translateY(12px);
+        animation: rise 900ms ease forwards;
+      }
+      .widget h4 {
+        margin: 0 0 8px;
+      }
+      .widget.wide {
+        grid-column: 1 / -1;
+      }
+      .framing h3 {
+        margin: 16px 0 6px;
+        font-size: 15px;
+        letter-spacing: 0.01em;
+      }
+      .framing h4 {
+        margin: 12px 0 4px;
+        font-size: 14px;
+      }
+      .framing p {
+        margin: 6px 0;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--cp-text);
+      }
+      .framing ul {
+        margin: 6px 0;
+        padding-left: 20px;
+      }
+      .framing li {
+        margin: 4px 0;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .todo-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--cp-border);
+        font-size: 14px;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--cp-border-strong);
+      }
+      .dot.ok {
+        background: var(--cp-success);
+      }
+      .progress {
+        height: 8px;
+        border-radius: 999px;
+        background: var(--cp-surface-soft);
+        overflow: hidden;
+      }
+      .progress > span {
+        display: block;
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--cp-link), #4da6ff, var(--cp-link));
+        background-size: 200% 100%;
+        box-shadow: 0 0 6px rgba(0, 120, 212, 0.35);
+        animation: shimmer 1.6s linear infinite;
+        transition: width 450ms ease;
+      }
+      @keyframes shimmer {
+        to { background-position: -200% 0; }
+      }
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (max-width: 760px) {
+        .choice-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .footer {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 26px;
+      }
+      .footer img {
+        width: auto;
+      }
+      .footer .axa-logo {
+        height: 34px;
+        width: auto;
+        transform: translateY(-6px);
+      }
+      .footer .ms-logo {
+        height: 48px;
+        width: auto;
+      }
+      .footer .cross {
+        font-size: 15px;
+        color: var(--cp-text-soft);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div class="brand">
+          <h1 class="title">AXA ProjectFramer <span class="star" aria-hidden="true">✦</span></h1>
+          <p class="powered"><span class="pb">powered by</span> <span class="shine">content understanding</span><svg class="cloud-icon" viewBox="0 0 24 24" role="img" aria-label="cloud"><path d="M6.5 19A4.5 4.5 0 0 1 6 10.06 6 6 0 0 1 17.7 9.2 4.4 4.4 0 0 1 17.5 19H6.5Z"/></svg></p>
+        </div>
+
+        <div class="stage">
+        <article id="panel-launch" class="center-box">
+          <button id="btn-start" class="cta">J'ai une idée de projet</button>
+        </article>
+
+        <article id="panel-choice" class="center-box hidden">
+          <div class="choice-grid">
+            <button id="btn-content" class="choice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>J'ai du contenu</button>
+            <button id="btn-ideation" class="choice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/><path d="M8 22h8"/></svg>Je veux faire de l'idéation</button>
+          </div>
+        </article>
+
+        <article id="panel-upload" class="center-box hidden">
+          <div id="dropzone" class="dropzone">
+            <p><strong>Dépose tes fichiers ici</strong> ou clique pour importer</p>
+            <p class="subtitle">PDF, DOCX, PPTX, TXT, emails exportés, CR de réunion</p>
+            <input id="file-input" type="file" multiple />
+          </div>
+          <div id="file-chips" class="chip-list"></div>
+          <button id="btn-analyze" class="cta" disabled>Lancer l'analyse</button>
+        </article>
+
+        <article id="panel-widgets" class="center-box hidden">
+          <div class="status-bar">
+            <h3 class="status-title">
+              <span id="status-icon" class="status-icon"></span>
+              <svg id="status-cloud" class="cloud-icon" viewBox="0 0 24 24" role="img" aria-label="cloud"><path d="M6.5 19A4.5 4.5 0 0 1 6 10.06 6 6 0 0 1 17.7 9.2 4.4 4.4 0 0 1 17.5 19H6.5Z"/></svg>
+              <span id="status-text">Analyse en cours</span>
+            </h3>
+            <span id="files-count" class="files-count"></span>
+          </div>
+          <div class="progress"><span id="progress-bar"></span></div>
+          <div id="widgets" class="widgets"></div>
+        </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <img class="axa-logo" src="logos/axa-logo.png" alt="AXA" />
+      <span class="cross">×</span>
+      <img class="ms-logo" src="logos/microsoft-logo.png" alt="Microsoft" />
+    </footer>
+
+
+    <script>
+      const state = {
+        files: [],
+        template: null,
+        insights: []
+      };
+
+      const panelLaunch = document.getElementById("panel-launch");
+      const panelChoice = document.getElementById("panel-choice");
+      const panelUpload = document.getElementById("panel-upload");
+      const panelWidgets = document.getElementById("panel-widgets");
+      const startButton = document.getElementById("btn-start");
+      const contentButton = document.getElementById("btn-content");
+      const ideationButton = document.getElementById("btn-ideation");
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("file-input");
+      const chips = document.getElementById("file-chips");
+      const analyzeButton = document.getElementById("btn-analyze");
+      const widgets = document.getElementById("widgets");
+      const progressBar = document.getElementById("progress-bar");
+      const statusIcon = document.getElementById("status-icon");
+      const statusCloud = document.getElementById("status-cloud");
+      const statusText = document.getElementById("status-text");
+      const filesCount = document.getElementById("files-count");
+
+      fetch("projectframer-template.json")
+        .then((r) => r.json())
+        .then((template) => {
+          state.template = template;
+        });
+
+      const reveal = (panel) => {
+        panel.classList.remove("hidden");
+      };
+
+      startButton.addEventListener("click", () => {
+        panelLaunch.classList.add("hidden");
+        reveal(panelChoice);
+      });
+
+      contentButton.addEventListener("click", () => {
+        panelChoice.classList.add("hidden");
+        reveal(panelUpload);
+      });
+      ideationButton.addEventListener("click", () => {
+        panelChoice.classList.add("hidden");
+        reveal(panelUpload);
+      });
+
+      dropzone.addEventListener("click", () => fileInput.click());
+      dropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropzone.classList.add("drag");
+      });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("drag"));
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("drag");
+        addFiles(e.dataTransfer.files);
+      });
+      fileInput.addEventListener("change", (e) => {
+        addFiles(e.target.files);
+        if (!panelWidgets.classList.contains("hidden")) runAnalysis();
+      });
+      analyzeButton.addEventListener("click", runAnalysis);
+
+      function addFiles(fileList) {
+        for (const file of Array.from(fileList)) {
+          state.files.push(file);
+        }
+        chips.innerHTML = "";
+        state.files.forEach((file) => {
+          const chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = file.name;
+          chips.appendChild(chip);
+        });
+        analyzeButton.disabled = state.files.length === 0;
+      }
+
+      function fieldLabels() {
+        const labels = {};
+        if (state.template) {
+          (state.template.steps[0].fields || []).forEach((f) => {
+            labels[f.id] = f.label;
+          });
+          (state.template.steps[1].categories || []).forEach((cat) => {
+            cat.questions.forEach((q) => {
+              labels[q.id] = q.label;
+            });
+          });
+        }
+        return labels;
+      }
+
+      function fieldMeta() {
+        const meta = {};
+        if (state.template) {
+          (state.template.steps[0].fields || []).forEach((f) => {
+            meta[f.id] = { label: f.label, category: "Besoin initial", desc: f.placeholder || "" };
+          });
+          (state.template.steps[1].categories || []).forEach((cat) => {
+            cat.questions.forEach((q) => {
+              meta[q.id] = { label: q.label, category: cat.name, desc: q.description || "" };
+            });
+          });
+        }
+        return meta;
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (c) =>
+          ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])
+        );
+      }
+
+      const fileUrls = new Map();
+      function fileBadgesHtml() {
+        return state.files
+          .map((f) => {
+            if (!fileUrls.has(f)) fileUrls.set(f, URL.createObjectURL(f));
+            return (
+              "<a class='file-badge' href='" +
+              fileUrls.get(f) +
+              "' target='_blank' rel='noopener' title='" +
+              escapeHtml(f.name) +
+              " — ouvrir dans un nouvel onglet'>" +
+              "<svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 2 4 4h-4V4Z'/></svg>" +
+              "<span>" + escapeHtml(f.name) + "</span>" +
+              "</a>"
+            );
+          })
+          .join("");
+      }
+
+      function renderMarkdown(md) {
+        const lines = String(md).split(/\r?\n/);
+        let html = "";
+        let inList = false;
+        const inline = (t) =>
+          escapeHtml(t)
+            .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+            .replace(/\*(.+?)\*/g, "<em>$1</em>");
+        for (const line of lines) {
+          const l = line.trim();
+          if (!l) {
+            if (inList) {
+              html += "</ul>";
+              inList = false;
+            }
+            continue;
+          }
+          const h = l.match(/^(#{1,6})\s+(.*)$/);
+          if (h) {
+            if (inList) {
+              html += "</ul>";
+              inList = false;
+            }
+            const level = Math.min(h[1].length + 1, 6);
+            html += "<h" + level + ">" + inline(h[2]) + "</h" + level + ">";
+            continue;
+          }
+          const b = l.match(/^[-*]\s+(.*)$/);
+          if (b) {
+            if (!inList) {
+              html += "<ul>";
+              inList = true;
+            }
+            html += "<li>" + inline(b[1]) + "</li>";
+            continue;
+          }
+          if (inList) {
+            html += "</ul>";
+            inList = false;
+          }
+          html += "<p>" + inline(l) + "</p>";
+        }
+        if (inList) html += "</ul>";
+        return html;
+      }
+
+      function addWidget(title, html, className) {
+        const w = document.createElement("section");
+        w.className = "widget" + (className ? " " + className : "");
+        w.innerHTML = "<h4>" + title + "</h4>" + html;
+        widgets.appendChild(w);
+        return w;
+      }
+
+      function pctColor(pct) {
+        const hue = Math.round((pct / 100) * 120);
+        return "hsl(" + hue + ", 75%, 42%)";
+      }
+
+      function pillIcon(category) {
+        const map = {
+          "Besoin initial": "🎯",
+          "Besoin métier": "💼",
+          "Situation actuelle": "⚙️",
+          "Résultat attendu": "🏁",
+          "Valeur et priorité": "⭐",
+          "Contraintes et contexte complémentaire": "⚠️"
+        };
+        return "<span style='font-size:11px'>" + (map[category] || "📌") + "</span>";
+      }
+
+      widgets.addEventListener("click", (e) => {
+        const star = e.target.closest(".reform-star");
+        if (star) {
+          star.closest(".value-row").nextElementSibling.classList.toggle("open");
+          return;
+        }
+        const go = e.target.closest(".reform-go");
+        if (go) {
+          const box = go.closest(".reform-box");
+          const card = go.closest(".field-card");
+          const value = card.querySelector(".value");
+          const instruction = box.querySelector("input").value;
+          const original = go.textContent;
+          go.textContent = "…";
+          go.disabled = true;
+          fetch("/api/reformulate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: value.textContent, instruction })
+          })
+            .then((r) => r.json())
+            .then((d) => {
+              if (d.text) value.textContent = d.text;
+            })
+            .finally(() => {
+              go.textContent = original;
+              go.disabled = false;
+              box.classList.remove("open");
+            });
+          return;
+        }
+        const btn = e.target.closest(".mini-btn");
+        if (!btn) return;
+        const card = btn.closest(".field-card");
+        if (btn.classList.contains("valid")) {
+          card.classList.toggle("validated");
+        } else if (btn.classList.contains("edit")) {
+          const value = card.querySelector(".value");
+          const editable = value.getAttribute("contenteditable") === "true";
+          value.setAttribute("contenteditable", editable ? "false" : "true");
+          if (!editable) value.focus();
+        }
+      });
+
+      async function runAnalysis() {
+        panelUpload.classList.add("hidden");
+        reveal(panelWidgets);
+        widgets.innerHTML = "";
+        statusIcon.classList.remove("done");
+        statusText.textContent = "Analyse en cours";
+        progressBar.style.width = "8%";
+
+        let creep = null;
+        const FINAL_STAGE = "Analyse terminée";
+        const setStage = (text) => {
+          const loading = text !== FINAL_STAGE;
+          statusText.classList.toggle("stage-loading", loading);
+          statusCloud.style.display = loading ? "" : "none";
+          if (!loading) {
+            statusText.textContent = text;
+            return;
+          }
+          statusText.innerHTML = "";
+          Array.from(text).forEach((ch, i) => {
+            const span = document.createElement("span");
+            span.className = "ltr";
+            span.style.animationDelay =
+              i * 35 + "ms, " + (i * 90) + "ms";
+            span.textContent = ch === " " ? "\u00a0" : ch;
+            statusText.appendChild(span);
+          });
+        };
+        const animateTo = (target, duration) => {
+          if (creep) clearInterval(creep);
+          const start = parseFloat(progressBar.style.width) || 0;
+          const t0 = performance.now();
+          creep = setInterval(() => {
+            const k = Math.min(1, (performance.now() - t0) / duration);
+            progressBar.style.width = (start + (target - start) * k).toFixed(1) + "%";
+            if (k >= 1) {
+              clearInterval(creep);
+              creep = null;
+            }
+          }, 60);
+        };
+        const setProgress = (v) => {
+          if (creep) {
+            clearInterval(creep);
+            creep = null;
+          }
+          progressBar.style.width = v + "%";
+        };
+
+        const total = state.files.length;
+        filesCount.innerHTML = total
+          ? fileBadgesHtml() + "<span>0/" + total + " fichier traité</span>"
+          : "";
+
+        if (total === 0) {
+          setStage("Mode idéation");
+          addWidget(
+            "Mode idéation",
+            "<p class='subtitle'>Aucun fichier importé — rien à analyser.</p>"
+          );
+          setProgress(100);
+          return;
+        }
+
+        const merged = {};
+        let done = 0;
+        setStage("Extraction des documents…");
+        for (const file of state.files) {
+          try {
+            const resp = await fetch("/api/analyze", {
+              method: "POST",
+              headers: { "Content-Type": file.type || "application/octet-stream" },
+              body: file
+            });
+            const data = await resp.json();
+            if (!resp.ok) throw new Error(data.error || "HTTP " + resp.status);
+            Object.entries(data.fields || {}).forEach(([k, v]) => {
+              if (v && !merged[k]) merged[k] = v;
+            });
+          } catch (e) {
+            addWidget(
+              "Erreur — " + escapeHtml(file.name),
+              "<p class='subtitle' style='color:var(--cp-danger)'>" +
+                escapeHtml(e.message) +
+                "</p>"
+            );
+          }
+          done += 1;
+          filesCount.innerHTML =
+            fileBadgesHtml() +
+            "<span>" +
+            done + "/" + total + " fichier" + (total > 1 ? "s" : "") + " traité" + (done > 1 ? "s" : "") +
+            "</span>";
+          setProgress(Math.min(45, 10 + Math.round((done / total) * 35)));
+        }
+
+        setStage("Analyse des résultats…");
+        animateTo(70, 1400);
+
+        const labels = fieldLabels();
+        const meta = fieldMeta();
+
+        const incomplete = [];
+        const cards = Object.keys(meta)
+          .map((id, i) => {
+            const m = meta[id];
+            const val = merged[id];
+            incomplete.push({ id: id, label: m.label, value: val || "" });
+            return (
+              "<div class='field-card" +
+              (val ? "" : " empty") +
+              "' data-field='" +
+              escapeHtml(m.label) +
+              "' style='animation-delay:" +
+              i * 90 +
+              "ms'><span class='pill'>" +
+              pillIcon(m.category) +
+              escapeHtml(m.category) +
+              "</span><span class='label'>" +
+              escapeHtml(m.label) +
+              "</span><div class='value-row'><span class='value'>" +
+              (val ? escapeHtml(val) : "non détecté") +
+              "</span><button class='reform-star' title='Reformuler avec l’IA'>✦</button></div>" +
+              "<div class='reform-box'><input placeholder='Ex : plus court, plus formel…' /><button class='reform-go'>Reformuler</button></div>" +
+              "<div class='field-bar'><span class='track loading'><span></span></span><span class='pct loading'>…</span></div>" +
+              "<div class='field-reco' data-reco='" +
+              escapeHtml(m.label) +
+              "'><strong>Questions à approfondir</strong><div class='reco-body'><span class='dots'><span></span><span></span><span></span></span></div></div>" +
+              "<div class='field-actions'><button class='mini-btn valid'>Valider</button><button class='mini-btn edit'>Modifier</button></div></div>"
+            );
+          })
+          .join("");
+        addWidget(
+          "Complétude",
+          "<div id='completeness' class='field-card' style='max-width:280px;position:relative'><span class='pill'>📊 Score moyen</span><button class='add-doc-icon' id='btn-add-doc' title='Ajouter un document'>＋</button><p style='margin:0;font-size:30px;font-weight:700'><span class='dots'><span></span><span></span><span></span></span></p><p class='subtitle' style='text-align:left'>Évaluation IA du remplissage</p></div>",
+          "wide"
+        );
+        addWidget(
+          "Champs extraits",
+          "<div class='gallery'>" + cards + "</div>",
+          "wide"
+        );
+        document.getElementById("btn-add-doc").addEventListener("click", () => fileInput.click());
+
+        let scoreDone = false;
+        let questionsDone = false;
+        const tryComplete = () => {
+          if (scoreDone && questionsDone) {
+            setProgress(100);
+            statusIcon.classList.add("done");
+            setStage("Analyse terminée");
+          } else {
+            setStage("Génération des questions à approfondir…");
+          }
+        };
+
+        const allFields = Object.keys(meta).map((id) => ({
+          label: meta[id].label,
+          value: merged[id] || ""
+        }));
+        fetch("/api/score", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fields: allFields })
+        })
+          .then((r) => r.json())
+          .then((d) => {
+            const sc = d.scores || {};
+            const cardEls = Array.from(document.querySelectorAll(".field-card[data-field]"));
+            let sum = 0;
+            let n = 0;
+            cardEls.forEach((card, i) => {
+              const key = card.getAttribute("data-field");
+              const pct = Math.max(0, Math.min(100, Math.round(sc[key] ?? 0)));
+              sum += pct;
+              n += 1;
+              setTimeout(() => {
+                const bar = card.querySelector(".track");
+                bar.classList.remove("loading");
+                bar.querySelector("span").style.width = pct + "%";
+                bar.querySelector("span").style.background = pctColor(pct);
+                const pe = card.querySelector(".pct");
+                pe.classList.remove("loading");
+                pe.textContent = pct + "%";
+              }, i * 120);
+            });
+            const avg = n ? Math.round(sum / n) : 0;
+            const box = document.getElementById("completeness");
+            if (box)
+              box.querySelector("p").innerHTML = avg + "%";
+          })
+          .catch(() => {})
+          .finally(() => {
+            scoreDone = true;
+            tryComplete();
+          });
+
+        fetch("/api/questions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fields: incomplete })
+        })
+          .then((r) => r.json())
+          .then((d) => {
+            const q = d.questions || {};
+            Array.from(document.querySelectorAll(".field-reco")).forEach((el, i) => {
+              const key = el.getAttribute("data-reco");
+              const items = q[key];
+              setTimeout(() => {
+                if (Array.isArray(items) && items.length) {
+                  el.querySelector(".reco-body").innerHTML = items
+                    .map((t) => "<div>• " + escapeHtml(t) + "</div>")
+                    .join("");
+                } else {
+                  el.style.display = "none";
+                }
+              }, i * 120);
+            });
+          })
+          .catch(() => {})
+          .finally(() => {
+            questionsDone = true;
+            tryComplete();
+          });
+
+        animateTo(95, 5000);
+
+        const labelledFields = {};
+        Object.entries(labels).forEach(([id, label]) => {
+          labelledFields[label] = merged[id] || "";
+        });
+
+        const framingWidget = addWidget(
+          "Cadrage généré",
+          "<p class='subtitle' style='text-align:left;margin-bottom:12px'>Vérifie et modifie les champs ci-dessus, puis lance la génération.</p>" +
+            "<button class='doc-btn' id='btn-frame'>Générer le cadrage</button>",
+          "wide framing"
+        );
+
+        document.getElementById("btn-frame").addEventListener("click", async () => {
+          framingWidget.innerHTML =
+            "<h4>Cadrage généré <span class='dots'><span></span><span></span><span></span></span></h4>" +
+            "<p class='subtitle'>Génération du cadrage…</p>";
+          try {
+            const resp = await fetch("/api/frame", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ fields: labelledFields })
+            });
+            const data = await resp.json();
+            if (!resp.ok) throw new Error(data.error || "HTTP " + resp.status);
+            if (data.framing) {
+              const fname =
+                "cadrage-" +
+                (merged.temporary_project_name || "projet")
+                  .replace(/[^a-z0-9]+/gi, "-")
+                  .toLowerCase() +
+                ".doc";
+              const wordUrl = makeWordUrl(data.framing);
+              framingWidget.innerHTML =
+                "<h4>Cadrage généré</h4>" +
+                "<p class='subtitle' style='text-align:left;margin-bottom:12px'>Ton document de cadrage est prêt.</p>" +
+                "<a class='file-badge doc' href='" +
+                wordUrl +
+                "' download='" +
+                fname +
+                "' title='" +
+                fname +
+                " — ouvrir le document Word'>" +
+                "<svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 2 4 4h-4V4Z'/></svg>" +
+                "<span>" +
+                escapeHtml(fname) +
+                "</span></a>";
+            } else {
+              framingWidget.innerHTML =
+                "<h4>Cadrage généré</h4><p class='subtitle'>Réponse vide du modèle.</p>";
+            }
+          } catch (e) {
+            framingWidget.innerHTML =
+              "<h4>Cadrage généré</h4><p class='subtitle' style='color:var(--cp-danger)'>" +
+              escapeHtml(e.message) +
+              "</p>";
+          }
+        });
+      }
+
+      function makeWordUrl(framing) {
+        const body = renderMarkdown(framing);
+        const html =
+          "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>" +
+          "<head><meta charset='utf-8'><title>Cadrage</title></head><body style=\"font-family:Calibri,Arial;\"><h1>Cadrage projet</h1>" +
+          body +
+          "</body></html>";
+        const blob = new Blob(["\ufeff", html], { type: "application/msword" });
+        return URL.createObjectURL(blob);
+      }
+    </script>
+  </body>
+</html>
