@@ -761,9 +761,393 @@
         font-size: 15px;
         color: var(--cp-text-soft);
       }
+
+      /* --- Bandeau de connexion WorkIQ --- */
+      .workiq-bar {
+        position: fixed;
+        top: 18px;
+        right: 22px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 50;
+        font-size: 13px;
+      }
+      .workiq-state {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--cp-text-soft);
+        white-space: nowrap;
+      }
+      .workiq-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--cp-text-soft);
+        flex: none;
+      }
+      .workiq-dot.on {
+        background: var(--cp-success);
+      }
+      .workiq-dot.off {
+        background: var(--cp-border-strong);
+      }
+      .workiq-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1px solid var(--cp-border);
+        background: var(--cp-surface);
+        color: var(--cp-text);
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .workiq-btn:hover {
+        border-color: var(--cp-link);
+        color: var(--cp-link);
+      }
+      .workiq-btn.primary {
+        border-color: var(--cp-link);
+        background: var(--cp-link);
+        color: #fff;
+      }
+      .workiq-btn.primary:hover {
+        background: #0066b8;
+        color: #fff;
+      }
+      .workiq-btn:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+      .workiq-btn.ghost {
+        border-color: transparent;
+        background: transparent;
+        color: var(--cp-text-soft);
+        padding: 7px 8px;
+      }
+      .workiq-btn.ghost:hover {
+        color: var(--cp-danger);
+      }
+      .workiq-btn svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      /* WorkIQ ideation flow */
+      .workiq-prompt {
+        width: 100%;
+        max-width: 640px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .workiq-prompt-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--cp-text);
+      }
+      .workiq-prompt-head .wq-logo {
+        width: 20px;
+        height: 20px;
+      }
+      #workiq-usecase {
+        width: 100%;
+        box-sizing: border-box;
+        resize: none;
+        border: 1px solid var(--cp-border-strong);
+        border-radius: 14px;
+        padding: 16px 18px;
+        font: inherit;
+        font-size: 17px;
+        line-height: 1.4;
+        color: var(--cp-text);
+        background: var(--cp-surface);
+        outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+      #workiq-usecase:focus {
+        border-color: var(--cp-link);
+        box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.15);
+      }
+      .workiq-hint {
+        margin: 0;
+        font-size: 12px;
+        color: var(--cp-text-soft);
+        text-align: center;
+      }
+      .wq-steps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 4px 0 0;
+      }
+      .wq-step {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 13px;
+        border: 1px solid var(--cp-border);
+        border-radius: 999px;
+        background: var(--cp-surface);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--cp-text-soft);
+        opacity: 0.55;
+        transition: opacity 0.35s, color 0.35s, border-color 0.35s,
+          background 0.35s;
+      }
+      .wq-step.active {
+        opacity: 1;
+        color: var(--cp-link);
+        border-color: var(--cp-link);
+        animation: wq-pulse 1.1s ease-in-out infinite;
+      }
+      .wq-step.done {
+        opacity: 1;
+        color: var(--cp-success);
+        border-color: var(--cp-success);
+        background: rgba(16, 124, 16, 0.06);
+        animation: none;
+      }
+      @keyframes wq-pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(0, 120, 212, 0.18);
+        }
+        50% {
+          box-shadow: 0 0 0 5px rgba(0, 120, 212, 0);
+        }
+      }
+      .wq-step-ic {
+        font-size: 15px;
+        flex: 0 0 auto;
+      }
+      .wq-step-title {
+        font-weight: 600;
+      }
+      .wq-step-check {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 15px;
+        height: 15px;
+        flex: 0 0 auto;
+      }
+      .wq-step.active .wq-step-check {
+        width: 12px;
+        height: 12px;
+        border: 2px solid var(--cp-border-strong);
+        border-top-color: var(--cp-link);
+        border-radius: 50%;
+        animation: wq-spin 0.7s linear infinite;
+      }
+      .wq-step.done .wq-step-check::after {
+        content: "✓";
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--cp-success);
+      }
+      @keyframes wq-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .wq-sources {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 6px;
+      }
+      .wq-src {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 1px solid var(--cp-border);
+        border-radius: 10px;
+        background: var(--cp-surface);
+        text-decoration: none;
+        color: inherit;
+        animation: wq-pop 0.3s ease both;
+      }
+      .wq-src:hover {
+        border-color: var(--cp-link);
+      }
+      @keyframes wq-pop {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+      }
+      .wq-src-ic {
+        font-size: 15px;
+        flex: 0 0 auto;
+      }
+      .wq-src-txt {
+        flex: 1;
+        min-width: 0;
+        font-size: 13px;
+        color: var(--cp-text);
+        word-break: break-word;
+      }
+      .wq-src-label {
+        display: inline-block;
+        margin-top: 3px;
+        font-size: 10px;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: var(--cp-accent-soft);
+        color: var(--cp-text-soft);
+      }
+      .wq-confirm-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+      }
+      .wq-src-cite {
+        display: block;
+        margin-top: 6px;
+        font-size: 11px;
+        color: var(--cp-text-soft);
+      }
+      .wq-src-cite a {
+        color: var(--cp-link);
+        text-decoration: none;
+      }
+      .wq-src-cite a:hover {
+        text-decoration: underline;
+      }
+      .value-row .wq-src-cite {
+        margin-top: 2px;
+      }
+      .wq-summary {
+        display: flex;
+        gap: 11px;
+        align-items: flex-start;
+        padding: 14px 16px;
+        border: 1px solid var(--cp-border);
+        border-left: 3px solid var(--cp-link);
+        border-radius: 12px;
+        background: var(--cp-surface);
+        margin-bottom: 6px;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      .wq-summary-ic {
+        font-size: 16px;
+        flex: 0 0 auto;
+        line-height: 1.5;
+      }
+      .wq-src-group {
+        margin-bottom: 14px;
+      }
+      .wq-src-group-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--cp-text);
+        margin: 0 0 8px;
+      }
+      .wq-src-count {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 1px 8px;
+        border-radius: 999px;
+        background: var(--cp-accent-soft);
+        color: var(--cp-text-soft);
+      }
+      .wq-src-group .wq-src {
+        margin-bottom: 6px;
+      }
+      .wq-src-name {
+        display: block;
+        font-weight: 500;
+        color: var(--cp-text);
+        line-height: 1.3;
+      }
+      .wq-src-dom {
+        display: block;
+        margin-top: 2px;
+        font-size: 11px;
+        color: var(--cp-text-soft);
+        word-break: break-all;
+      }
+      .wq-details {
+        margin: 16px 0 4px;
+        border: 1px solid var(--cp-border);
+        border-radius: 10px;
+        background: var(--cp-surface);
+        padding: 0 14px;
+      }
+      .wq-details > summary {
+        cursor: pointer;
+        padding: 12px 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--cp-link);
+        list-style: none;
+      }
+      .wq-details > summary::-webkit-details-marker {
+        display: none;
+      }
+      .wq-details[open] > summary {
+        border-bottom: 1px solid var(--cp-border);
+        margin-bottom: 8px;
+      }
+      .wq-refine {
+        margin-top: 18px;
+        padding: 14px 16px;
+        border: 1px dashed var(--cp-border);
+        border-radius: 12px;
+        background: var(--cp-surface);
+      }
+      .wq-refine-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--cp-text);
+        margin-bottom: 8px;
+      }
+      #wq-refine-input {
+        width: 100%;
+        box-sizing: border-box;
+        resize: vertical;
+        padding: 10px 12px;
+        border: 1px solid var(--cp-border);
+        border-radius: 10px;
+        font: inherit;
+        font-size: 13px;
+        color: var(--cp-text);
+        background: var(--cp-bg);
+        margin-bottom: 10px;
+      }
+      #wq-refine-input:focus {
+        outline: none;
+        border-color: var(--cp-link);
+        box-shadow: 0 0 0 3px var(--cp-accent-soft);
+      }
     </style>
   </head>
   <body>
+    <div id="workiq-bar" class="workiq-bar">
+      <span id="workiq-state" class="workiq-state"><span class="workiq-dot"></span>WorkIQ…</span>
+      <button id="workiq-connect" class="workiq-btn primary hidden">
+        <svg viewBox="0 0 23 23" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="12" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="12" width="10" height="10" fill="#00a4ef"/><rect x="12" y="12" width="10" height="10" fill="#ffb900"/></svg>
+        Se connecter à WorkIQ
+      </button>
+      <button id="workiq-disconnect" class="workiq-btn ghost hidden">Se déconnecter</button>
+    </div>
     <main class="app-shell">
       <section class="hero">
         <div class="brand">
@@ -779,7 +1163,18 @@
         <article id="panel-choice" class="center-box hidden">
           <div class="choice-grid">
             <button id="btn-content" class="choice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>J'ai du contenu</button>
-            <button id="btn-ideation" class="choice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/><path d="M8 22h8"/></svg>Je veux faire de l'idéation</button>
+            <button id="btn-workiq" class="choice"><svg viewBox="0 0 23 23" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="12" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="12" width="10" height="10" fill="#00a4ef"/><rect x="12" y="12" width="10" height="10" fill="#ffb900"/></svg>WorkIQ</button>
+          </div>
+        </article>
+
+        <article id="panel-workiq" class="center-box hidden">
+          <div class="workiq-prompt">
+            <div class="workiq-prompt-head">
+              <svg viewBox="0 0 23 23" aria-hidden="true" class="wq-logo"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="12" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="12" width="10" height="10" fill="#00a4ef"/><rect x="12" y="12" width="10" height="10" fill="#ffb900"/></svg>
+              <span>WorkIQ va explorer ton environnement Microsoft&nbsp;365</span>
+            </div>
+            <textarea id="workiq-usecase" rows="2" placeholder="Décris ton use-case en une phrase… (Entrée pour lancer)"></textarea>
+            <p class="workiq-hint" id="workiq-hint">Emails · Réunions · Documents · Teams — WorkIQ cite chaque source.</p>
           </div>
         </article>
 
@@ -827,9 +1222,11 @@
       const panelChoice = document.getElementById("panel-choice");
       const panelUpload = document.getElementById("panel-upload");
       const panelWidgets = document.getElementById("panel-widgets");
+      const panelWorkiq = document.getElementById("panel-workiq");
       const startButton = document.getElementById("btn-start");
       const contentButton = document.getElementById("btn-content");
-      const ideationButton = document.getElementById("btn-ideation");
+      const workiqButton = document.getElementById("btn-workiq");
+      const workiqUsecase = document.getElementById("workiq-usecase");
       const dropzone = document.getElementById("dropzone");
       const fileInput = document.getElementById("file-input");
       const chips = document.getElementById("file-chips");
@@ -847,6 +1244,75 @@
           state.template = template;
         });
 
+      // --- Connexion WorkIQ (page de login Microsoft via le CLI/MCP WorkIQ) ---
+      const workiqStateEl = document.getElementById("workiq-state");
+      const workiqConnectBtn = document.getElementById("workiq-connect");
+      const workiqDisconnectBtn = document.getElementById("workiq-disconnect");
+
+      function renderWorkIQ(account, busy, busyLabel) {
+        const dot = account ? "on" : "off";
+        if (busy) {
+          workiqStateEl.innerHTML = '<span class="workiq-dot"></span>' + (busyLabel || "WorkIQ…");
+          workiqConnectBtn.classList.add("hidden");
+          workiqDisconnectBtn.classList.add("hidden");
+          return;
+        }
+        if (account) {
+          workiqStateEl.innerHTML =
+            '<span class="workiq-dot on"></span>Connecté : ' + account;
+          workiqConnectBtn.classList.add("hidden");
+          workiqDisconnectBtn.classList.remove("hidden");
+        } else {
+          workiqStateEl.innerHTML =
+            '<span class="workiq-dot off"></span>WorkIQ non connecté';
+          workiqConnectBtn.classList.remove("hidden");
+          workiqDisconnectBtn.classList.add("hidden");
+        }
+      }
+
+      async function refreshWorkIQ() {
+        try {
+          const r = await fetch("/api/workiq/status");
+          const d = await r.json();
+          state.workiqAccount = d.account || null;
+          renderWorkIQ(state.workiqAccount, false);
+        } catch {
+          renderWorkIQ(null, false);
+        }
+      }
+
+      workiqConnectBtn.addEventListener("click", async () => {
+        renderWorkIQ(null, true, "Connexion en cours… (suis la fenêtre Microsoft)");
+        try {
+          const r = await fetch("/api/workiq/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: "{}"
+          });
+          const d = await r.json();
+          if (!r.ok) throw new Error(d.error || "Échec de connexion");
+          state.workiqAccount = d.account || null;
+          renderWorkIQ(state.workiqAccount, false);
+        } catch (e) {
+          renderWorkIQ(null, false);
+          alert("Connexion WorkIQ échouée : " + (e.message || e));
+        }
+      });
+
+      workiqDisconnectBtn.addEventListener("click", async () => {
+        renderWorkIQ(null, true, "Déconnexion…");
+        try {
+          const r = await fetch("/api/workiq/logout", { method: "POST" });
+          const d = await r.json();
+          state.workiqAccount = d.account || null;
+          renderWorkIQ(state.workiqAccount, false);
+        } catch {
+          refreshWorkIQ();
+        }
+      });
+
+      refreshWorkIQ();
+
       const reveal = (panel) => {
         panel.classList.remove("hidden");
       };
@@ -860,10 +1326,360 @@
         panelChoice.classList.add("hidden");
         reveal(panelUpload);
       });
-      ideationButton.addEventListener("click", () => {
+      workiqButton.addEventListener("click", () => {
         panelChoice.classList.add("hidden");
-        reveal(panelUpload);
+        reveal(panelWorkiq);
+        setTimeout(() => workiqUsecase.focus(), 50);
       });
+
+      workiqUsecase.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          const usecase = workiqUsecase.value.trim();
+          if (usecase) startWorkiqScrape(usecase);
+        }
+      });
+
+      const WQ_STEPS = [
+        { ic: "📧", title: "Emails", sub: "Boîte de réception & envoyés" },
+        { ic: "📅", title: "Réunions", sub: "Calendrier & comptes-rendus" },
+        { ic: "📄", title: "Documents", sub: "SharePoint & OneDrive" },
+        { ic: "💬", title: "Teams", sub: "Conversations & canaux" },
+        { ic: "👥", title: "Personnes", sub: "Contacts & collaborateurs" }
+      ];
+
+      const WQ_PHASES = [
+        "Lecture de tes emails…",
+        "Analyse de ton calendrier & réunions…",
+        "Recoupement des documents SharePoint & OneDrive…",
+        "Parcours des conversations Teams…",
+        "Identification des personnes clés…",
+        "Recoupement et synthèse des résultats…"
+      ];
+
+      const WQ_GROUP_IC = {
+        Emails: "📧",
+        Réunions: "📅",
+        Documents: "📄",
+        Teams: "💬",
+        Personnes: "👥",
+        Autres: "🔗"
+      };
+
+      function wqClassify(title, url) {
+        const t = String(title || "").toLowerCase();
+        const l = String(url || "").toLowerCase();
+        // 1. Nom de fichier joint/parsé → Document (priorité absolue)
+        if (/\.(pdf|docx?|pptx?|xlsx?|csv|txt|md|vsdx|one)(\b|[?#]|$)/.test(t))
+          return { group: "Documents" };
+        // 2. Domaines documentaires
+        if (l.includes("sharepoint") || l.includes("-my.") || l.includes("onedrive"))
+          return { group: "Documents" };
+        // 3. Réunions / Teams
+        if (l.includes("teams.microsoft.com"))
+          return l.includes("meeting") ? { group: "Réunions" } : { group: "Teams" };
+        if (l.includes("calendar") || l.includes("event"))
+          return { group: "Réunions" };
+        // 4. Emails
+        if (l.includes("outlook") || l.includes("/owa") || l.includes("mail"))
+          return { group: "Emails" };
+        // 5. Recherche d'entité personne (en dernier, sinon happe les pièces jointes)
+        if (l.includes("office.com/search") || l.includes("entityrepresentationid"))
+          return { group: "Personnes" };
+        return { group: "Autres" };
+      }
+
+      // Extrait les liens nommés [titre](url) du markdown, dédupe et regroupe par type.
+      function renderGroupedSources(md) {
+        const order = ["Emails", "Réunions", "Documents", "Teams", "Personnes", "Autres"];
+        const buckets = {};
+        order.forEach((k) => (buckets[k] = []));
+        const seen = new Set();
+        const re = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+        let m;
+        let total = 0;
+        while ((m = re.exec(md)) !== null) {
+          const title = m[1].replace(/\s+/g, " ").trim();
+          const url = m[2].trim();
+          if (/^\d+$/.test(title)) continue; // ignore les marqueurs de citation [1], [2]…
+          if (seen.has(url)) continue;
+          seen.add(url);
+          buckets[wqClassify(title, url).group].push({ title, url });
+          total++;
+        }
+        if (!total)
+          return {
+            html: "<p class='subtitle' style='text-align:left'>Aucune source nommée détectée.</p>",
+            total: 0
+          };
+        let html = "";
+        order.forEach((g) => {
+          const items = buckets[g];
+          if (!items.length) return;
+          html +=
+            "<div class='wq-src-group'><div class='wq-src-group-title'>" +
+            WQ_GROUP_IC[g] +
+            " " +
+            g +
+            " <span class='wq-src-count'>" +
+            items.length +
+            "</span></div>";
+          html += items
+            .map((it) => {
+              const dom = it.url.replace(/^https?:\/\//, "").split("/")[0];
+              return (
+                "<a class='wq-src' href='" +
+                escapeHtml(it.url) +
+                "' target='_blank' rel='noopener'>" +
+                "<span class='wq-src-ic'>" +
+                WQ_GROUP_IC[g] +
+                "</span>" +
+                "<span class='wq-src-txt'><span class='wq-src-name'>" +
+                escapeHtml(it.title) +
+                "</span><span class='wq-src-dom'>" +
+                escapeHtml(dom) +
+                "</span></span></a>"
+              );
+            })
+            .join("");
+          html += "</div>";
+        });
+        return { html, total };
+      }
+
+      // Récupère la section « Résumé » du markdown, sinon le premier paragraphe.
+      function wqExtractSummary(md) {
+        const text = String(md || "");
+        const re = /###[^\n]*r[ée]sum[ée][^\n]*\n([\s\S]*?)(?:\n#{2,3}\s|$)/i;
+        const m = re.exec(text);
+        let summary = m ? m[1].trim() : "";
+        if (!summary) {
+          const para = text
+            .split(/\n\s*\n/)
+            .map((s) => s.trim())
+            .filter(Boolean)
+            .find((p) => !p.startsWith("#"));
+          summary = para || "";
+        }
+        return summary;
+      }
+
+      async function startWorkiqScrape(usecase, refine) {
+        panelWorkiq.classList.add("hidden");
+        reveal(panelWidgets);
+        widgets.innerHTML = "";
+        filesCount.innerHTML = "";
+        statusIcon.classList.remove("done");
+        progressBar.style.width = "6%";
+        setStage("WorkIQ explore ton environnement…");
+
+        const stepsHtml = WQ_STEPS.map(
+          (s, i) =>
+            "<span class='wq-step' data-step='" + i + "'>" +
+            "<span class='wq-step-ic'>" + s.ic + "</span>" +
+            "<span class='wq-step-title'>" + s.title + "</span>" +
+            "<span class='wq-step-check'></span></span>"
+        ).join("");
+        const stepsWidget = addWidget(
+          "WorkIQ récupère le contexte",
+          "<p class='subtitle' style='text-align:left;margin:0 0 12px'>« " +
+            escapeHtml(usecase) +
+            " »" +
+            (refine
+              ? "<br><span style='color:var(--cp-link)'>↺ ajustement : " +
+                escapeHtml(refine) +
+                "</span>"
+              : "") +
+            "</p><div class='wq-steps'>" + stepsHtml + "</div>",
+          "wide"
+        );
+        const stepEls = Array.from(stepsWidget.querySelectorAll(".wq-step"));
+
+        let scrapeDone = false;
+        // Le titre cycle entre les phases tant que la requête tourne (effet « live »).
+        let phaseIdx = 0;
+        const phaseTimer = setInterval(() => {
+          if (scrapeDone) return;
+          phaseIdx = (phaseIdx + 1) % WQ_PHASES.length;
+          setStage(WQ_PHASES[phaseIdx]);
+        }, 2600);
+
+        // Étapes séquentielles : les premières se terminent vite, la DERNIÈRE
+        // reste en cours jusqu'au retour réel de la requête (vrai au-fur-et-à-mesure).
+        const markDone = (el) => {
+          el.classList.remove("active");
+          el.classList.add("done");
+        };
+        const runSteps = async () => {
+          for (let i = 0; i < stepEls.length; i++) {
+            const el = stepEls[i];
+            const isLast = i === stepEls.length - 1;
+            el.classList.add("active");
+            setProgress(12 + i * 12);
+            if (isLast) {
+              while (!scrapeDone) {
+                await new Promise((r) => setTimeout(r, 250));
+              }
+            } else {
+              await new Promise((r) => setTimeout(r, 1200 + Math.random() * 900));
+              if (scrapeDone && i >= 2) {
+                // la requête est déjà revenue : on termine les étapes restantes vite
+                markDone(el);
+                continue;
+              }
+            }
+            markDone(el);
+          }
+          stepEls.forEach((el) => {
+            if (!el.classList.contains("done")) {
+              markDone(el);
+            }
+          });
+        };
+        animateTo(80, 12000);
+        const stepsPromise = runSteps();
+
+        let result;
+        try {
+          const resp = await fetch("/api/workiq/scrape", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ usecase, refine: refine || "" })
+          });
+          result = await resp.json();
+          if (!resp.ok) throw new Error(result.error || "HTTP " + resp.status);
+        } catch (e) {
+          scrapeDone = true;
+          clearInterval(phaseTimer);
+          await stepsPromise;
+          setProgress(100);
+          statusIcon.classList.add("done");
+          setStage(FINAL_STAGE);
+          stepsWidget.innerHTML =
+            "<h4>WorkIQ — erreur</h4><p class='subtitle' style='color:var(--cp-danger)'>" +
+            escapeHtml(e.message) +
+            "</p><p class='subtitle' style='text-align:left'>Vérifie que tu es bien connecté à WorkIQ (barre en haut à droite).</p>";
+          return;
+        }
+        scrapeDone = true;
+        clearInterval(phaseTimer);
+        await stepsPromise;
+        setProgress(100);
+        statusIcon.classList.add("done");
+        setStage("WorkIQ a exploré ton environnement ✓");
+
+        showWorkiqConfirm(usecase, result);
+      }
+
+      function showWorkiqConfirm(usecase, result) {
+        const md = result.response || "";
+        const summary = wqExtractSummary(md);
+        const grouped = renderGroupedSources(md);
+
+        const confirmWidget = addWidget(
+          "Voici ce que WorkIQ a compris",
+          "<p class='subtitle' style='text-align:left;margin:0 0 12px'>Pour ton besoin : <strong>« " +
+            escapeHtml(usecase) +
+            " »</strong></p>" +
+            (summary
+              ? "<div class='wq-summary'><span class='wq-summary-ic'>🧭</span>" +
+                "<div class='markdown' style='text-align:left'>" +
+                renderMarkdown(summary) +
+                "</div></div>"
+              : "") +
+            "<div class='wq-refine'>" +
+            "<label class='wq-refine-label' for='wq-refine-input'>Pas tout à fait ça ? Dis à WorkIQ ce qu'il faut corriger :</label>" +
+            "<textarea id='wq-refine-input' rows='2' placeholder=\"ex : ignore les sources BNPP, concentre-toi sur AXA et l'onboarding\"></textarea>" +
+            "<button class='doc-btn' id='wq-refine-btn'>↺ Affiner la recherche</button>" +
+            "</div>" +
+            "<h4 style='margin:18px 0 8px'>Sources trouvées (" +
+            grouped.total +
+            ")</h4>" +
+            grouped.html +
+            "<details class='wq-details'><summary>Voir le détail complet de l'analyse</summary>" +
+            "<div class='markdown' style='text-align:left'>" +
+            renderMarkdown(md) +
+            "</div></details>" +
+            "<div class='wq-confirm-actions'>" +
+            "<button class='cta' id='wq-confirm'>✓ C'est bien ça — génère le cadrage</button>" +
+            "<button class='doc-btn' id='wq-adjust'>← Repartir d'un autre besoin</button>" +
+            "</div>",
+          "wide"
+        );
+
+        document.getElementById("wq-refine-btn").addEventListener("click", () => {
+          const refine = document.getElementById("wq-refine-input").value.trim();
+          if (!refine) {
+            document.getElementById("wq-refine-input").focus();
+            return;
+          }
+          confirmWidget.remove();
+          startWorkiqScrape(usecase, refine);
+        });
+
+        document.getElementById("wq-adjust").addEventListener("click", () => {
+          panelWidgets.classList.add("hidden");
+          workiqUsecase.value = usecase;
+          reveal(panelWorkiq);
+          setTimeout(() => workiqUsecase.focus(), 50);
+        });
+
+        document.getElementById("wq-confirm").addEventListener("click", async () => {
+          confirmWidget.remove();
+          widgets.innerHTML = "";
+          statusIcon.classList.remove("done");
+          setProgress(40);
+          setStage("Structuration des champs avec citations…");
+          animateTo(70, 1600);
+
+          const meta = fieldMeta();
+          const labelList = Object.keys(meta).map((id) => meta[id].label);
+          let fields = {};
+          try {
+            const resp = await fetch("/api/workiq/structure", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                usecase,
+                context: result.response || "",
+                labels: labelList
+              })
+            });
+            const data = await resp.json();
+            if (!resp.ok) throw new Error(data.error || "HTTP " + resp.status);
+            fields = data.fields || {};
+          } catch (e) {
+            addWidget(
+              "Erreur de structuration",
+              "<p class='subtitle' style='color:var(--cp-danger)'>" +
+                escapeHtml(e.message) +
+                "</p>"
+            );
+            setProgress(100);
+            statusIcon.classList.add("done");
+            setStage(FINAL_STAGE);
+            return;
+          }
+
+          const merged = {};
+          const sources = {};
+          Object.keys(meta).forEach((id) => {
+            const label = meta[id].label;
+            const entry = fields[label];
+            if (entry && typeof entry === "object") {
+              if (entry.value) merged[id] = String(entry.value);
+              if (entry.source)
+                sources[label] = { source: String(entry.source), link: entry.link || "" };
+            } else if (typeof entry === "string" && entry) {
+              merged[id] = entry;
+            }
+          });
+
+          setStage("Analyse des résultats…");
+          animateTo(85, 1200);
+          renderExtraction(merged, sources);
+        });
+      }
 
       dropzone.addEventListener("click", () => fileInput.click());
       dropzone.addEventListener("dragover", (e) => {
@@ -1066,6 +1882,47 @@
         }
       });
 
+      let creep = null;
+      const FINAL_STAGE = "Analyse terminée";
+      const setStage = (text) => {
+        const loading = text !== FINAL_STAGE;
+        statusText.classList.toggle("stage-loading", loading);
+        statusCloud.style.display = loading ? "" : "none";
+        if (!loading) {
+          statusText.textContent = text;
+          return;
+        }
+        statusText.innerHTML = "";
+        Array.from(text).forEach((ch, i) => {
+          const span = document.createElement("span");
+          span.className = "ltr";
+          span.style.animationDelay =
+            i * 35 + "ms, " + (i * 90) + "ms";
+          span.textContent = ch === " " ? "\u00a0" : ch;
+          statusText.appendChild(span);
+        });
+      };
+      const animateTo = (target, duration) => {
+        if (creep) clearInterval(creep);
+        const start = parseFloat(progressBar.style.width) || 0;
+        const t0 = performance.now();
+        creep = setInterval(() => {
+          const k = Math.min(1, (performance.now() - t0) / duration);
+          progressBar.style.width = (start + (target - start) * k).toFixed(1) + "%";
+          if (k >= 1) {
+            clearInterval(creep);
+            creep = null;
+          }
+        }, 60);
+      };
+      const setProgress = (v) => {
+        if (creep) {
+          clearInterval(creep);
+          creep = null;
+        }
+        progressBar.style.width = v + "%";
+      };
+
       async function runAnalysis() {
         panelUpload.classList.add("hidden");
         reveal(panelWidgets);
@@ -1073,47 +1930,6 @@
         statusIcon.classList.remove("done");
         statusText.textContent = "Analyse en cours";
         progressBar.style.width = "8%";
-
-        let creep = null;
-        const FINAL_STAGE = "Analyse terminée";
-        const setStage = (text) => {
-          const loading = text !== FINAL_STAGE;
-          statusText.classList.toggle("stage-loading", loading);
-          statusCloud.style.display = loading ? "" : "none";
-          if (!loading) {
-            statusText.textContent = text;
-            return;
-          }
-          statusText.innerHTML = "";
-          Array.from(text).forEach((ch, i) => {
-            const span = document.createElement("span");
-            span.className = "ltr";
-            span.style.animationDelay =
-              i * 35 + "ms, " + (i * 90) + "ms";
-            span.textContent = ch === " " ? "\u00a0" : ch;
-            statusText.appendChild(span);
-          });
-        };
-        const animateTo = (target, duration) => {
-          if (creep) clearInterval(creep);
-          const start = parseFloat(progressBar.style.width) || 0;
-          const t0 = performance.now();
-          creep = setInterval(() => {
-            const k = Math.min(1, (performance.now() - t0) / duration);
-            progressBar.style.width = (start + (target - start) * k).toFixed(1) + "%";
-            if (k >= 1) {
-              clearInterval(creep);
-              creep = null;
-            }
-          }, 60);
-        };
-        const setProgress = (v) => {
-          if (creep) {
-            clearInterval(creep);
-            creep = null;
-          }
-          progressBar.style.width = v + "%";
-        };
 
         const total = state.files.length;
         filesCount.innerHTML = total
@@ -1165,8 +1981,22 @@
         setStage("Analyse des résultats…");
         animateTo(70, 1400);
 
+        renderExtraction(merged, {});
+      }
+
+      function renderExtraction(merged, sources) {
+        sources = sources || {};
         const labels = fieldLabels();
         const meta = fieldMeta();
+
+        const srcCite = (label) => {
+          const s = sources[label];
+          if (!s || !s.source) return "";
+          const link = s.link
+            ? "<a href='" + escapeHtml(s.link) + "' target='_blank' rel='noopener'>" + escapeHtml(s.source) + "</a>"
+            : escapeHtml(s.source);
+          return "<div class='wq-src-cite'>📎 Source : " + link + "</div>";
+        };
 
         const incomplete = [];
         const cards = Object.keys(meta)
@@ -1189,6 +2019,7 @@
               "</span><div class='value-row'><span class='value'>" +
               (val ? escapeHtml(val) : "non détecté") +
               "</span><button class='reform-star' title='Reformuler avec l’IA'>✦</button></div>" +
+              srcCite(m.label) +
               "<div class='reform-box'><input placeholder='Ex : plus court, plus formel…' /><button class='reform-go'>Reformuler</button></div>" +
               "<div class='field-bar'><span class='track loading'><span></span></span><span class='pct loading'>…</span></div>" +
               "<div class='field-reco' data-reco='" +
